@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+<h1>Your Hangar</h1>
+
+<% if (cart.length === 0) { %>
+  <p>Your hangar is empty. Go buy some ships!</p>
+  <p><a href="/catalog">Browse the Catalog</a></p>
+<% } else { %>
+  <ul class="cart-list">
+    <% cart.forEach((item, index) => { %>
+      <li class="cart-item">
+        <span><%= item.name %> - <%= item.price %> Credits</span>
+
+        <form action="/cart/remove" method="POST" class="inline-form">
+          <input type="hidden" name="index" value="<%= index %>">
+          <button type="submit" class="remove-button">Remove</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+
+  <h3>Total: <%= total %> Credits</h3>
+  <p><a href="/catalog">Continue Shopping</a></p>
+<% } %>
+
+<%- include('partials/footer') %>

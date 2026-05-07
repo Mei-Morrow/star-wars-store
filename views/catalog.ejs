@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+
+<h1>Buy Fighter Supply Co. Catalog</h1>
+
+<div class="grid">
+  <% ships.forEach(ship => { %>
+    <div class="card">
+      <div class="image-wrap">
+        <% if (ship.soldOut) { %>
+          <p class="badge overlay-badge">Sold Out</p>
+        <% } %>
+
+        <img src="<%= ship.img %>" alt="<%= ship.name %>">
+      </div>
+
+      <h3><%= ship.name %></h3>
+      <p><%= ship.price %> Credits</p>
+      <a href="/product/<%= ship.id %>">View Details</a>
+    </div>
+  <% }) %>
+</div>
+
+<%- include('partials/footer') %>

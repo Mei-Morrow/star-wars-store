@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+
+  <h1>Buy Fighter Supply Co. Product Details</h1>
+
+  <h2><%= ship.name %></h2>
+  <img class="product-image" src="<%= ship.img %>" alt="<%= ship.name %>">
+  <p><%= ship.desc %></p>
+  <p><strong>Price: <%= ship.price %> Credits</strong></p>
+
+  <% if (ship.soldOut) { %>
+    <p class="badge">Sold Out</p>
+    <button type="button" disabled>Unavailable</button>
+  <% } else { %>
+    <form action="/cart/add" method="POST">
+      <input type="hidden" name="shipId" value="<%= ship.id %>">
+      <button type="submit">Add to Hangar</button>
+    </form>
+  <% } %>
+
+  <%- include('partials/footer') %>
